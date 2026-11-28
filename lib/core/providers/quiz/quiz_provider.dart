@@ -194,11 +194,15 @@ class QuizController extends _$QuizController {
     final isRecord = state.score > previousBest;
     // Ask for a rating after beating a record, but not after the first one:
     // any first score on a theme is a "record", which says nothing yet about
-    // whether the player enjoys the app.
-    if (isRecord && previousBest > 0) unawaited(_reviewService.requestAfterRecord());
+    // whether the player enjoys the app. A solid score ([_goodScore] or more)
+    // is the other good moment.
+    if ((isRecord && previousBest > 0) || state.score >= _goodScore) unawaited(_reviewService.requestAfterRecord());
     ref.read(quizReviewProvider.notifier).set(_mistakes);
     await _scoresRepository.add(state.score, _theme);
     if (!ref.mounted) return;
     state = state.copyWith(phase: QuizPhase.gameOver, allQuestionsAnswered: allQuestionsAnswered, isRecord: isRecord);
   }
 }
+
+/// Score from which a finished game is a good moment to ask for a rating.
+const _goodScore = 500;
