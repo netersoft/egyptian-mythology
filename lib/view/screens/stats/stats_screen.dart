@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/models/quiz_theme.dart';
 import '../../../core/models/score_entry_model.dart';

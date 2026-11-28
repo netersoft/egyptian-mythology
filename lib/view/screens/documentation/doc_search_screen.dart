@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/models/doc_category.dart';
 import '../../../core/models/doc_search_result.dart';

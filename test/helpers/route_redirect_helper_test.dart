@@ -1,7 +1,7 @@
 import 'package:egyptian_mythology/core/helpers/router/route_redirect_helper.dart';
 import 'package:egyptian_mythology/core/routes/app_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('RedirectionRoute', () {
