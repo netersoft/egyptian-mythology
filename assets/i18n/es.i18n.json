@@ -34,7 +34,6 @@
   "backToHome": "Volver al inicio",
   "pageNotFound": "Página no encontrada",
   "recommandApp": "Recomendar la aplicación",
-
   "mainMenu": "Menú Principal",
   "documentation": "Documentación",
   "quiz": "Quiz",
@@ -46,7 +45,6 @@
   "instructions": "Responde a las preguntas lo más rápido que puedas\nTienes 20 segundos para responder cada pregunta\nTienes 3 vidas\nPor cada 5 respuestas correctas seguidas ganas una vida, pero solo si has perdido alguna\nCuanto más rápido respondas, más puntos ganarás",
   "exitTitle": "Salir",
   "exitMsg": "¿Estás seguro de que quieres salir de la aplicación?",
-
   "score": "Puntuación: ${value}",
   "bestScore": "Mejor puntuación: ${value}",
   "noScore": "¡Sin puntuación!",
@@ -55,7 +53,6 @@
   "confirmTitle": "Confirmación",
   "confirmDeleteScores": "Eliminar todas tus puntuaciones",
   "progress": "Progreso",
-
   "congratulations": "¡Felicidades!",
   "bravo": "¡Muy bien!",
   "quizFinishText": "¡Has completado el quiz! Eres un experto en mitología egipcia.",
@@ -66,14 +63,12 @@
   "timeUp": "Se acabó el tiempo",
   "correctAnswer": "Respuesta correcta: ${value}",
   "learnMore": "Saber más",
-
   "changeLang": "Cambiar el idioma",
   "langLabel": "Idioma",
   "french": "Francés",
   "english": "Inglés",
   "music": "Música",
   "song": "Sonido",
-
   "credits": "Créditos",
   "sourcesAndCredits": "Fuentes y créditos",
   "about1": "Desarrollo: Noé Gnanih",
@@ -84,7 +79,6 @@
   "shareAppMsg": "¡Aprende más sobre la mitología egipcia con esta aplicación! ${value}",
   "toContact": "Contáctanos",
   "rate": "Califícanos",
-
   "introTitle": "Introducción",
   "docTitle": "Documentación",
   "gods": "Dioses",
@@ -109,7 +103,6 @@
   "mapTitle": "Mapa de los sitios",
   "chronologyTitle": "Cronología",
   "seeGlossary": "Ver el glosario",
-
   "amemet": "Amemet",
   "amon": "Amón",
   "amonRe": "Amón-Ra",
@@ -151,5 +144,10 @@
   "sokar": "Sokar",
   "thot": "Thot",
   "toueris": "Tueris",
-  "wepwawet": "Upuaut"
+  "wepwawet": "Upuaut",
+  "rateTitle": "Valora Mitología Egipcia",
+  "rateMessage": "Una valoración o un comentario en Google Play ayuda a otras personas a encontrar la app. Solo lleva un minuto.",
+  "rateAction": "Valorar",
+  "rateLater": "Más tarde",
+  "rateNever": "No volver a preguntar"
 }

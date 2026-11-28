@@ -34,7 +34,6 @@
   "backToHome": "Back to Home",
   "pageNotFound": "Page not found",
   "recommandApp": "Recommend the application",
-
   "mainMenu": "Main Menu",
   "documentation": "Documentation",
   "quiz": "Quiz",
@@ -46,7 +45,6 @@
   "instructions": "Answer the questions as fast as you can\nYou have 20 seconds to answer each question\nYou have 3 lives\nFor 5 good answers in a row, you earn one life, but only if you have lost one\nThe faster you answer, the more points you earn",
   "exitTitle": "Exit",
   "exitMsg": "Are you sure you want to leave the application?",
-
   "score": "Score: ${value}",
   "bestScore": "Best Score: ${value}",
   "noScore": "No score!",
@@ -55,7 +53,6 @@
   "confirmTitle": "Confirmation",
   "confirmDeleteScores": "Delete all your scores",
   "progress": "Progress",
-
   "congratulations": "Congratulations!",
   "bravo": "Well done!",
   "quizFinishText": "You have completed the quiz! You are an ace of Egyptian mythology.",
@@ -66,14 +63,12 @@
   "timeUp": "Time’s up",
   "correctAnswer": "Correct answer: ${value}",
   "learnMore": "Learn more",
-
   "changeLang": "Change the language",
   "langLabel": "Language",
   "french": "French",
   "english": "English",
   "music": "Music",
   "song": "Sound",
-
   "credits": "Credits",
   "sourcesAndCredits": "Sources and credits",
   "about1": "Development: Noe Gnanih",
@@ -84,7 +79,6 @@
   "shareAppMsg": "Learn more about Egyptian mythology with this application! ${value}",
   "toContact": "Contact us",
   "rate": "Rate us",
-
   "introTitle": "Introduction",
   "docTitle": "Documentation",
   "gods": "Gods",
@@ -109,7 +103,6 @@
   "mapTitle": "Map of sites",
   "chronologyTitle": "Timeline",
   "seeGlossary": "See the glossary",
-
   "amemet": "Amemet",
   "amon": "Amun",
   "amonRe": "Amun-Re",
@@ -151,5 +144,10 @@
   "sokar": "Sokar",
   "thot": "Thoth",
   "toueris": "Tueris",
-  "wepwawet": "Wepwawet"
+  "wepwawet": "Wepwawet",
+  "rateTitle": "Rate Egyptian Mythology",
+  "rateMessage": "A rating or a comment on Google Play helps other people find the app. It takes a minute.",
+  "rateAction": "Rate",
+  "rateLater": "Later",
+  "rateNever": "Don't ask again"
 }

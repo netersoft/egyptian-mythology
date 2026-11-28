@@ -1,81 +1,127 @@
+import 'package:egyptian_mythology/core/helpers/ui/rate_dialog.dart';
+import 'package:egyptian_mythology/core/services/di/locator.dart';
 import 'package:egyptian_mythology/core/services/review/review_service.dart';
-import 'package:fake_async/fake_async.dart';
-import 'package:flutter/services.dart';
+import 'package:egyptian_mythology/core/services/shared_preferences/keys.dart';
+import 'package:egyptian_mythology/core/services/shared_preferences/service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late List<String> calls;
+  late SharedPreferencesService prefs;
+  late int sheets;
+  late int dialogs;
+  late int listings;
+  late DateTime now;
+  bool? answer;
+  RateChoice? choice;
 
-  void mockChannel(Future<Object?> Function(MethodCall call) handler) =>
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ReviewService.channel, (call) {
-        calls.add(call.method);
-        return handler(call);
-      });
+  ReviewService service({bool android = true}) => ReviewService(
+    wait: Duration.zero,
+    now: () => now,
+    isAndroid: android,
+    ask: () async {
+      dialogs++;
+      return choice;
+    },
+    openListing: () async => listings++,
+  );
 
-  setUp(() => calls = []);
-
-  tearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ReviewService.channel, null));
-
-  group('ReviewService', () {
-    test('asks the native side for a review once the game-over screen had time to show', () {
-      mockChannel((_) async => true);
-
-      fakeAsync((async) {
-        ReviewService().requestAfterRecord();
-        async.elapse(ReviewService.delay - const Duration(milliseconds: 1));
-        expect(calls, isEmpty);
-
-        async
-          ..elapse(const Duration(milliseconds: 1))
-          ..flushMicrotasks();
-        expect(calls, ['requestReview']);
-      });
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = (await SharedPreferencesService.getInstance())!;
+    // The service keeps its SharedPreferences instance across tests.
+    for (final key in [PrefKeys.reviewRequested, PrefKeys.reviewRequestedAt, PrefKeys.rateDialogCount, PrefKeys.rateDialogLastAt, PrefKeys.rateDone]) {
+      await prefs.remove(key);
+    }
+    locator.registerSingleton<SharedPreferencesService>(prefs);
+    sheets = 0;
+    dialogs = 0;
+    listings = 0;
+    now = DateTime(2026);
+    answer = true;
+    choice = RateChoice.later;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ReviewService.channel, (call) async {
+      sheets++;
+      return answer;
     });
+  });
 
-    test('swallows a platform failure instead of crashing the game over', () {
-      mockChannel((_) async => throw PlatformException(code: 'ERROR'));
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ReviewService.channel, null);
+    locator.unregister<SharedPreferencesService>();
+  });
 
-      fakeAsync((async) {
-        Object? error;
-        var done = false;
-        ReviewService().requestAfterRecord().then(
-          (_) => done = true,
-          onError: (Object e) {
-            error = e;
-            return false;
-          },
-        );
-        async
-          ..elapse(ReviewService.delay)
-          ..flushMicrotasks();
+  test('requests the review sheet first, never our dialog straight after it', () async {
+    await service().requestAfterRecord();
+    now = now.add(const Duration(days: 1));
+    await service().requestAfterRecord();
 
-        expect(error, isNull);
-        expect(done, isTrue);
-      });
-    });
+    expect(sheets, 1);
+    expect(dialogs, 0);
+    expect(prefs.getBool(PrefKeys.reviewRequested), isTrue);
+  });
 
-    test('swallows a missing native side (platform without the channel)', () {
-      mockChannel((_) async => throw MissingPluginException());
+  test('asks again later when the review flow could not start', () async {
+    answer = false;
+    await service().requestAfterRecord();
+    answer = true;
+    await service().requestAfterRecord();
 
-      fakeAsync((async) {
-        Object? error;
-        var done = false;
-        ReviewService().requestAfterRecord().then(
-          (_) => done = true,
-          onError: (Object e) {
-            error = e;
-            return false;
-          },
-        );
-        async
-          ..elapse(ReviewService.delay)
-          ..flushMicrotasks();
+    expect(sheets, 2);
+    expect(dialogs, 0);
+    expect(prefs.getBool(PrefKeys.reviewRequested), isTrue);
+  });
 
-        expect(error, isNull);
-        expect(done, isTrue);
-      });
-    });
+  test('shows the store dialog after the delay, at most 3 times and 30 days apart', () async {
+    await service().requestAfterRecord();
+    now = now.add(ReviewService.dialogDelay);
+    await service().requestAfterRecord();
+    expect(dialogs, 1);
+
+    now = now.add(const Duration(days: 10));
+    await service().requestAfterRecord();
+    expect(dialogs, 1, reason: 'too soon');
+
+    for (var i = 0; i < 4; i++) {
+      now = now.add(ReviewService.dialogGap);
+      await service().requestAfterRecord();
+    }
+    expect(dialogs, ReviewService.maxDialogs);
+    expect(listings, 0);
+  });
+
+  test('opens the listing and stops asking once the user accepts', () async {
+    await service().requestAfterRecord();
+    now = now.add(ReviewService.dialogDelay);
+    choice = RateChoice.rate;
+    await service().requestAfterRecord();
+    now = now.add(const Duration(days: 90));
+    await service().requestAfterRecord();
+
+    expect(dialogs, 1);
+    expect(listings, 1);
+  });
+
+  test('stops asking once the user opts out', () async {
+    await service().requestAfterRecord();
+    now = now.add(ReviewService.dialogDelay);
+    choice = RateChoice.never;
+    await service().requestAfterRecord();
+    now = now.add(const Duration(days: 90));
+    await service().requestAfterRecord();
+
+    expect(dialogs, 1);
+    expect(listings, 0);
+  });
+
+  test('iOS keeps the system sheet only', () async {
+    await service(android: false).requestAfterRecord();
+    now = now.add(const Duration(days: 90));
+    await service(android: false).requestAfterRecord();
+
+    expect(sheets, 1);
+    expect(dialogs, 0);
   });
 }

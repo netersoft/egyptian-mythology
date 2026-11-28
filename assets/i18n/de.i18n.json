@@ -34,7 +34,6 @@
   "backToHome": "Zurück zur Startseite",
   "pageNotFound": "Seite nicht gefunden",
   "recommandApp": "App empfehlen",
-
   "mainMenu": "Hauptmenü",
   "documentation": "Dokumentation",
   "quiz": "Quiz",
@@ -46,7 +45,6 @@
   "instructions": "Beantworte die Fragen so schnell du kannst\nDu hast 20 Sekunden Zeit für jede Frage\nDu hast 3 Leben\nFür 5 richtige Antworten in Folge erhältst du ein Leben zurück, aber nur wenn du zuvor eines verloren hast\nJe schneller du antwortest, desto mehr Punkte erhältst du",
   "exitTitle": "Beenden",
   "exitMsg": "Möchtest du die App wirklich verlassen?",
-
   "score": "Punktzahl: ${value}",
   "bestScore": "Bestleistung: ${value}",
   "noScore": "Kein Ergebnis!",
@@ -55,7 +53,6 @@
   "confirmTitle": "Bestätigung",
   "confirmDeleteScores": "Alle deine Ergebnisse löschen",
   "progress": "Fortschritt",
-
   "congratulations": "Herzlichen Glückwunsch!",
   "bravo": "Gut gemacht!",
   "quizFinishText": "Du hast das Quiz abgeschlossen! Du bist ein Experte der ägyptischen Mythologie.",
@@ -66,14 +63,12 @@
   "timeUp": "Zeit abgelaufen",
   "correctAnswer": "Richtige Antwort: ${value}",
   "learnMore": "Mehr erfahren",
-
   "changeLang": "Sprache ändern",
   "langLabel": "Sprache",
   "french": "Französisch",
   "english": "Englisch",
   "music": "Musik",
   "song": "Ton",
-
   "credits": "Danksagung",
   "sourcesAndCredits": "Quellen und Bildnachweise",
   "about1": "Entwicklung: Noé Gnanih",
@@ -84,7 +79,6 @@
   "shareAppMsg": "Erfahre mehr über die ägyptische Mythologie mit dieser App! ${value}",
   "toContact": "Kontaktiere uns",
   "rate": "Bewerte uns",
-
   "introTitle": "Einführung",
   "docTitle": "Dokumentation",
   "gods": "Götter",
@@ -109,7 +103,6 @@
   "mapTitle": "Karte der Stätten",
   "chronologyTitle": "Zeittafel",
   "seeGlossary": "Zum Glossar",
-
   "amemet": "Ammit",
   "amon": "Amun",
   "amonRe": "Amun-Re",
@@ -151,5 +144,10 @@
   "sokar": "Sokar",
   "thot": "Thot",
   "toueris": "Thoeris",
-  "wepwawet": "Upuaut"
+  "wepwawet": "Upuaut",
+  "rateTitle": "Ägyptische Mythologie bewerten",
+  "rateMessage": "Eine Bewertung oder ein Kommentar auf Google Play hilft anderen, die App zu finden. Es dauert nur eine Minute.",
+  "rateAction": "Bewerten",
+  "rateLater": "Später",
+  "rateNever": "Nicht mehr fragen"
 }
