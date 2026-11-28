@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Mirrors the legacy app's bg_gradient_black.xml -- a subtle top-to-bottom
 // darkening used behind text blocks to set them apart from the pyramid
