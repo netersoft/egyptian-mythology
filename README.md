@@ -154,7 +154,7 @@ All three are under the SIL Open Font License: `assets/fonts/<font>/OFL.txt` mus
 The privacy policy ships in the app (`assets/docs/<locale>/privacy_policy.html`, one per app language, opened from the About page). The store listings link to the public copy at https://netersoft.github.io/egyptian-mythology/privacy/ (English: `/en/`), served by GitHub Pages from the public `netersoft/netersoft.github.io` repository. After editing the policy, regenerate the pages and push that repository:
 
 ```bash
-python3 tool/build_privacy_pages.py ~/Dev/Projects/Web/netersoft.github.io
+python3 tool/build_privacy_pages.py ../netersoft.github.io
 ```
 
 ## Quality
